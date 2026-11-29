@@ -569,6 +569,13 @@ class UntisDiscordBot(commands.Bot):
         if not tokens or tokens[0].casefold() != ".hw":
             return
 
+        if message.guild is None and message.author.id != BOT_OWNER_ID:
+            await message.channel.send(
+                "Only the configured bot owner can use `.hw` in direct messages.",
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+            return
+
         error = None
         try:
             error = await self._send_homework_response(message, tokens[1:])

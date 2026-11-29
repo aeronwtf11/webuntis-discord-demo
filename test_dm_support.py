@@ -33,13 +33,23 @@ class DirectMessageSupportTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(bot.bot.intents.dm_messages)
         self.assertTrue(bot.bot.intents.message_content)
 
-    async def test_hw_message_in_dm_is_handled(self):
-        message = SimpleNamespace(author=SimpleNamespace(bot=False), guild=None, content=".hw",
+    async def test_owner_hw_message_in_dm_is_handled(self):
+        message = SimpleNamespace(author=SimpleNamespace(bot=False, id=bot.BOT_OWNER_ID), guild=None, content=".hw",
                                   channel=SimpleNamespace(send=AsyncMock()))
         with patch.object(bot.bot, "_send_homework_response", AsyncMock(return_value=None)) as send, \
                 patch.object(bot, "log_homework_command", AsyncMock()):
             await bot.bot.on_message(message)
         send.assert_awaited_once_with(message, [])
+
+    async def test_non_owner_hw_message_in_dm_is_denied(self):
+        message = SimpleNamespace(author=SimpleNamespace(bot=False, id=bot.BOT_OWNER_ID + 1), guild=None, content=".hw",
+                                  channel=SimpleNamespace(send=AsyncMock()))
+        with patch.object(bot.bot, "_send_homework_response", new_callable=AsyncMock) as send:
+            await bot.bot.on_message(message)
+
+        send.assert_not_awaited()
+        message.channel.send.assert_awaited_once()
+        self.assertIn("Only the configured bot owner", message.channel.send.await_args.args[0])
 
     async def test_remember_alert_channel_ignores_dm(self):
         interaction = SimpleNamespace(guild=None, channel=Mock(spec=discord.DMChannel))

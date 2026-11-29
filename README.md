@@ -4,7 +4,7 @@ A Python bot that brings your WebUntis timetable into Discord. If a lesson gets 
 
 `/timetable` sends the week's timetable as an image. `/homework` shows what's due, and `/exams` lists upcoming exams. At 18:00, the bot posts homework and exams due tomorrow and pings the owner if there's anything to report.
 
-It runs on your own computer or server and uses one WebUntis account. Everyone in the channel sees that account's school data, so use a private server or a channel you're happy to share it with. Commands and `.hw` also work in direct messages with the bot, so anyone who shares a server with the bot can DM it and see the linked account's data too. Owner-only commands stay owner-only in DMs. Separate accounts for individual Discord members are not supported.
+It runs on your own computer or server and uses one WebUntis account. Everyone in the channel sees that account's school data, so use a private server or a channel you're happy to share it with. Members who share a server with the bot can also use slash commands in DMs under the same access rules. Only the configured bot owner can use `.hw` in DMs. Separate accounts for individual Discord members are not supported.
 
 ## Try it without an account
 
